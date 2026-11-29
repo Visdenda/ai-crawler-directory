@@ -1,6 +1,6 @@
 {
   "version": "2026-11",
-  "generatedAt": "2026-11-23",
+  "generatedAt": "2026-11-29",
   "count": 69,
   "license": "CC-BY-4.0",
   "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
@@ -129,6 +129,9 @@
         "Google-Agent"
       ],
       "robotsToken": "Google-Agent",
+      "signatureAgents": [
+        "https://agent.bot.goog"
+      ],
       "rdnsSuffixes": [
         "googlebot.com",
         "google.com"
@@ -151,11 +154,15 @@
           "href": "https://developers.google.com/crawling/docs/crawlers-fetchers/verify-google-requests"
         },
         {
+          "label": "Web Bot Auth (experimental)",
+          "href": "https://developers.google.com/crawling/docs/crawlers-fetchers/web-bot-auth"
+        },
+        {
           "label": "Cloudflare on Googlebot and AI Overviews",
           "href": "https://blog.cloudflare.com/from-googlebot-to-gptbot-whos-crawling-your-site-in-2025/"
         }
       ],
-      "reviewedAt": "2026-11-05"
+      "reviewedAt": "2026-11-29"
     },
     {
       "slug": "google-google-notebooklm",

@@ -118,13 +118,24 @@ npm run build:data   # regenerate the committed JSON/CSV
 
 ## Releasing
 
-Releases are tag-driven and automatic once the version changes:
+Data edits version themselves; source edits still bump by hand.
 
-1. Bump `version` in `package.json` in the same PR that changes `src/` or `data/`.
-2. Merge to `main`. CI runs the tests, then a `release` job tags `v<version>` and pushes it.
-3. `.github/workflows/publish.yml` builds, tests and publishes to npm with provenance (npm Trusted Publishing / OIDC — no long-lived token).
+1. Edit `src/directory.ts`, then run `npm run build && npm run build:data`.
+   `build:data` compares the regenerated entries with the committed
+   `data/crawlers.json` and **bumps the patch version automatically** when they
+   differ (0.3.1 → 0.3.2). Commit the seed, the regenerated data and
+   `package.json` together. Pure `src/` changes without a data change still need
+   a manual bump.
+2. Merge to `main`. The private monorepo's mirror workflow syncs the public
+   repository and pushes a `v<version>` tag when the version changed.
+3. `.github/workflows/publish.yml` builds, tests and publishes to npm with
+   provenance (npm Trusted Publishing / OIDC — no long-lived token).
 
-A tag that already exists is a no-op, so re-pushing `main` publishes nothing. Re-releasing the same version means deleting the tag first. The `release` job also fails when `src/` or `data/` changed without a version bump — otherwise npm would silently keep serving the previous dataset.
+A tag that already exists is a no-op, so re-pushing `main` publishes nothing.
+Re-releasing the same version means deleting the tag first. The mirror workflow
+also fails when the staged `data/` files are not reproducible from the seed —
+run `build:data` before committing, or npm would silently keep serving the
+previous dataset.
 
 One-time setup, already done for this package: on npmjs.com, the package's **Settings → Trusted Publisher** points at this repository and the `publish.yml` workflow.
 

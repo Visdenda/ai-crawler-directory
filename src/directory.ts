@@ -14,6 +14,15 @@ import { validateDirectory } from "./validate.js";
  *   lists but not in the baseline; to add after vendor verification.
  * - Cloudflare AI Search crawler is not in Cloudflare's public bot reference yet.
  * - DuckDuckBot: reverse-DNS suffix is known, user-agent string awaits docs.
+ * - Web Bot Auth gaps (2026-11-29): OpenAI's ChatGPT cloud browser signs with
+ *   Signature-Agent "https://chatgpt.com", but OpenAI documents no user-agent token
+ *   for it — it is not ChatGPT-User (that entry is IP-list verified and must not
+ *   carry the signature). xAI's Grok Bot signs, but xAI publishes neither a token
+ *   nor the origin (Cloudflare Radar names a cursorusercontent.com key directory;
+ *   third-party only). Meta's Muse / Meta-WebIndexer sign silently (observed by
+ *   DataDome), with no vendor page. Amazon Bedrock AgentCore signs browser traffic
+ *   but is not a web crawler. Add these only when the operator documents a token
+ *   or origin; a guessed identity is worse than a missing row.
  */
 
 export const CRAWLER_DIRECTORY: CrawlerDirectoryEntry[] = [
@@ -113,6 +122,9 @@ export const CRAWLER_DIRECTORY: CrawlerDirectoryEntry[] = [
     description: "Fetches a page when a Google agent product runs a user task that needs it.",
     userAgents: ["Google-Agent"],
     robotsToken: "Google-Agent",
+    // Web Bot Auth（Google 官方文档 2026-11-17）：Google-Agent 的子集请求用
+    // `Signature-Agent: g="https://agent.bot.goog"` 签名，key 目录同源。
+    signatureAgents: ["https://agent.bot.goog"],
     rdnsSuffixes: ["googlebot.com", "google.com"],
     ipRangeUrls: [
       "https://developers.google.com/static/crawling/ipranges/common-crawlers.json",
@@ -132,11 +144,15 @@ export const CRAWLER_DIRECTORY: CrawlerDirectoryEntry[] = [
         href: "https://developers.google.com/crawling/docs/crawlers-fetchers/verify-google-requests",
       },
       {
+        label: "Web Bot Auth (experimental)",
+        href: "https://developers.google.com/crawling/docs/crawlers-fetchers/web-bot-auth",
+      },
+      {
         label: "Cloudflare on Googlebot and AI Overviews",
         href: "https://blog.cloudflare.com/from-googlebot-to-gptbot-whos-crawling-your-site-in-2025/",
       },
     ],
-    reviewedAt: "2026-11-05",
+    reviewedAt: "2026-11-29",
   },
   {
     slug: "google-google-notebooklm",
