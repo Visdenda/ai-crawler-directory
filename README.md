@@ -3,10 +3,11 @@
 An open, versioned directory of **AI crawlers, search bots and training agents** — with the robots.txt token, the documented user agent, reverse-DNS suffixes, IP-range sources and a link to the vendor's own documentation for every entry.
 
 [![npm version](https://img.shields.io/npm/v/@visdenda/ai-crawler-directory)](https://www.npmjs.com/package/@visdenda/ai-crawler-directory)
-[![CI](https://github.com/liuliuliu-git/ai-crawler-directory/actions/workflows/ci.yml/badge.svg)](https://github.com/liuliuliu-git/ai-crawler-directory/actions/workflows/ci.yml)
+[![CI](https://github.com/Visdenda/ai-crawler-directory/actions/workflows/ci.yml/badge.svg)](https://github.com/Visdenda/ai-crawler-directory/actions/workflows/ci.yml)
 [![License: MIT](https://img.shields.io/badge/code-MIT-blue.svg)](LICENSE)
 [![Data: CC BY 4.0](https://img.shields.io/badge/data-CC%20BY%204.0-lightgrey.svg)](LICENSE-DATA)
 
+- Website: **https://visdenda.com**
 - Browsable directory: **https://visdenda.com/crawlers**
 - Machine-readable: **https://visdenda.com/crawlers.json** · **https://visdenda.com/crawlers.csv**
 
