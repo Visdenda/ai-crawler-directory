@@ -26,6 +26,8 @@ import {
   CRAWLER_DIRECTORY,
   CRAWLER_DIRECTORY_VERSION,
   crawlerEntryByAgent,
+  matchCrawlerEntry,
+  matchCrawlerToken,
   robotsTokensOf,
   toCsv,
 } from "@visdenda/ai-crawler-directory";
@@ -50,7 +52,19 @@ const tokens = robotsTokensOf(CRAWLER_DIRECTORY);
 
 // Same CSV the website publishes (UTF-8 BOM, CRLF, one row per crawler):
 const csv = toCsv();
+
+// Match a raw request User-Agent to the documented entry. `http-ua` entries
+// only; case-insensitive substring; longest match wins; robots-token-only
+// entries never match a UA.
+const hit = matchCrawlerEntry("Mozilla/5.0 (compatible; GPTBot/1.2)");
+// hit?.agent === "GPTBot"
+const token = matchCrawlerToken("Mozilla/5.0 (compatible; GPTBot/1.2)");
+// token === "GPTBot"
 ```
+
+A matching user agent is a claim, not proof: the matcher answers “which documented entry does this
+string look like”, not “is this request really from that vendor”. Use the entry's `ipRangeUrls`,
+`staticIpRanges` and `rdnsSuffixes` for verification.
 
 ## What is in an entry
 

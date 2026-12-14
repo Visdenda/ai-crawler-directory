@@ -10,3 +10,4 @@ export {
   robotsTokensOf,
   staticIpRangesOf,
 } from "./helpers.js";
+export { matchCrawlerEntry, matchCrawlerToken } from "./match.js";
